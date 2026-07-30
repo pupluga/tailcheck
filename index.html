@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TailCheck • Puppy Play Preferences</title>
+  <meta property="og:title" content="TailCheck">
+  <meta property="og:description" content="Interactive puppy play preference checklist. Fill it out, get a link, share discreetly with your handler or pack.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    
+    :root {
+      --pup-brown: #3f2a1f;
+      --leather: #5c4033;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .heading-font {
+      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .leather-bg {
+      background: #181411;
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, #5c4033, #3f2a1f);
+      color: #f5e8d3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .kink-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .kink-table th {
+      background-color: #3f2a1f;
+      color: #d1c3a8;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 2px solid #2a211b;
+    }
+
+    .kink-table td {
+      padding: 5px 10px;
+      border-bottom: 1px solid #2a211b;
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+
+    .kink-row:hover {
+      background-color: #221d19;
+    }
+
+    .kink-name {
+      font-weight: 500;
+      color: #e8d9c0;
+    }
+
+    .choice {
+      width: 17px;
+      height: 17px;
+      border-radius: 9999px;
+      border: 2px solid #555;
+      display: inline-block;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      margin: 0 2px;
+      position: relative;
+      opacity: 0.4;
+    }
+    
+    .choice:hover {
+      transform: scale(1.15);
+      opacity: 0.75;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Color definitions first */
+    .choice.none { background: transparent; border-color: #555; }
+    .choice.fav { background: #f59e0b; border-color: #b45309; }
+    .choice.like { background: #22c55e; border-color: #15803d; }
+    .choice.int { background: #3b82f6; border-color: #1e40af; }
+    .choice.no { background: #ef4444; border-color: #b91c1c; }
+
+    /* Selected state - must win over color borders. Strong visual pop. */
+    .choice.selected {
+      opacity: 1 !important;
+      border-color: #fff !important;
+      border-width: 3px !important;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 0 0 1px #000 !important;
+      transform: scale(1.25) !important;
+    }
+
+    .legend-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      display: inline-block;
+      border: 2px solid #333;
+      margin-right: 6px;
+      vertical-align: middle;
+      opacity: 1;
+    }
+
+    /* Legend dots - styled to exactly match the active/selected choice dots in the tables */
+    .legend-dot.none {
+      background: transparent;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+    .legend-dot.fav {
+      background: #f59e0b;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+    .legend-dot.like {
+      background: #22c55e;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+    .legend-dot.int {
+      background: #3b82f6;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+    .legend-dot.no {
+      background: #ef4444;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .pup-header {
+      background: linear-gradient(#3f2a1f, #181411);
+      border-bottom: 1px solid #3f2a1f;
+    }
+
+    .paw {
+      display: inline-block;
+      font-size: 1.1em;
+      line-height: 1;
+    }
+
+    .rating-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #a38b6b;
+    }
+
+    .kink-category {
+      margin-bottom: 22px;
+      border-radius: 10px;
+      border: 1px solid #3f2a1f;
+      /* removed overflow:hidden so horizontal scroll on tables works on mobile */
+    }
+
+    .choices-cell {
+      min-width: 118px;
+    }
+
+    .item-th {
+      min-width: 150px;
+    }
+
+    /* Make tables scroll properly on all sizes */
+    .kink-table {
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
+    }
+
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .modal {
+      animation: popIn 0.2s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .pup-btn {
+      transition: all 0.1s ease;
+    }
+    .pup-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .dot-row {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .item-desc {
+      font-size: 11px;
+      color: #a38b6b;
+      line-height: 1.3;
+    }
+
+    /* Mobile optimizations: smaller dots, tighter spacing, allow scrolling */
+    @media (max-width: 640px) {
+      .kink-table th {
+        padding: 4px 6px;
+        font-size: 10px;
+        white-space: normal; /* allow header text to wrap if needed */
+      }
+      .kink-table td {
+        padding: 4px 6px;
+        font-size: 12.5px;
+      }
+      .choices-cell {
+        min-width: 88px;
+      }
+      .choice {
+        width: 15px;
+        height: 15px;
+        margin: 0 1.5px;
+        border-width: 1.5px;
+      }
+      .choice.selected {
+        border-width: 2.5px !important;
+        transform: scale(1.15) !important;
+      }
+      .kink-name {
+        font-size: 12px;
+      }
+      .item-desc {
+        font-size: 10px;
+      }
+      .section-header {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .kink-category {
+        margin-bottom: 14px;
+      }
+      .item-th {
+        min-width: 110px;
+      }
+    }
+
+    /* Extra small phones */
+    @media (max-width: 380px) {
+      .choices-cell {
+        min-width: 78px;
+      }
+      .item-th {
+        min-width: 95px;
+      }
+      .choice {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    /* —— Compare mode —— */
+    .cmp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .cmp-badge.match { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .cmp-badge.shared-no { background: rgba(148, 163, 184, 0.12); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .cmp-badge.conflict { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .cmp-badge.discuss { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .cmp-badge.one-sided { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
+
+    .cmp-stat {
+      flex: 1 1 0;
+      min-width: 72px;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid #3f2a1f;
+      background: #221d19;
+    }
+    .cmp-stat .n {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', Inter, sans-serif;
+      line-height: 1.1;
+    }
+    .cmp-stat .l {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #8a7055;
+      margin-top: 2px;
+    }
+
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 8px 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #2a211b;
+    }
+    .cmp-row:hover { background: #221d19; }
+    .cmp-row:last-child { border-bottom: none; }
+
+    .cmp-level-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .cmp-level-pill.fav { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+    .cmp-level-pill.like { background: rgba(34, 197, 94, 0.15); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+    .cmp-level-pill.int { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.35); }
+    .cmp-level-pill.no { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .cmp-level-pill.none { background: #1a1613; color: #6f5741; border-color: #2a211b; }
+
+    .cmp-filter-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #3f2a1f;
+      background: #221d19;
+      color: #a38b6b;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+    .cmp-filter-btn:hover { border-color: #5c4033; color: #d1c3a8; }
+    .cmp-filter-btn.active {
+      background: #3f2a1f;
+      color: #f5e8d3;
+      border-color: #a38b6b;
+    }
+
+    @media (max-width: 640px) {
+      .cmp-row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+      }
+      .cmp-row .cmp-badge-cell {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+      .cmp-row .cmp-name-cell {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body class="leather-bg text-[#e8d9c0] min-h-screen">
+  <!-- Top bar -->
+  <div class="border-b border-[#3f2a1f] sticky top-0 z-50 bg-[#181411]">
+    <div class="max-w-screen-xl mx-auto px-3 sm:px-5 py-3 sm:py-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <!-- Logo -->
+        <div class="flex items-center gap-x-2 min-w-0">
+          <span class="text-3xl sm:text-4xl">🐾</span>
+          <div class="min-w-0">
+            <span class="heading-font text-2xl sm:text-3xl font-semibold tracking-tighter text-[#f5e8d3]">TailCheck</span>
+            <span class="ml-1 text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-[#3f2a1f] text-[#c5a87b] font-mono tracking-[1px]">BETA</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-x-1 sm:gap-x-1.5 flex-shrink-0">
+          <button onclick="enterQuizMode()" 
+                  class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#3f2a1f] hover:bg-[#4a3629] flex items-center gap-x-1.5 border border-[#5c4033]">
+            <span>📋</span>
+            <span class="hidden sm:inline">Quiz</span>
+          </button>
+
+          <button onclick="openCompareMode()" 
+                  class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#3f2a1f] hover:bg-[#4a3629] flex items-center gap-x-1.5 border border-[#5c4033]"
+                  title="Compare two TailCheck sheets">
+            <span>⚖️</span>
+            <span class="hidden sm:inline">Compare</span>
+          </button>
+
+          <button onclick="getShareLink()" 
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-[#1f1814] flex items-center gap-x-1.5 shadow">
+            <span>🔗</span>
+            <span class="font-bold">Link</span>
+          </button>
+
+          <button onclick="exportAsText()" 
+                  class="px-2 py-1.5 text-xs font-semibold rounded-xl bg-[#2a211b] hover:bg-[#3a2f28] border border-[#3f2a1f] flex items-center gap-1 text-[#c5a87b]">
+            <span>📄</span>
+            <span class="hidden sm:inline text-[10px]">TXT</span>
+          </button>
+
+          <button onclick="promptLoadLink()" 
+                  class="px-2 py-1.5 text-[10px] font-semibold rounded-xl bg-[#2a211b] hover:bg-[#3a2f28] border border-[#3f2a1f] text-[#a38b6b]">
+            LOAD
+          </button>
+
+          <button onclick="resetAll()" 
+                  class="px-2 py-1.5 text-[10px] font-semibold rounded-xl bg-[#2a211b] hover:bg-red-950/70 text-[#a38b6b] hover:text-red-300 border border-[#3f2a1f]">
+            RESET
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-screen-xl mx-auto px-3 sm:px-4 md:px-6 pt-6 sm:pt-8 pb-20 sm:pb-24">
+    
+    <!-- Hero / intro -->
+    <div class="max-w-3xl mb-7">
+      <h1 class="heading-font text-4xl sm:text-5xl md:text-6xl tracking-tighter font-semibold text-[#f5e8d3] leading-none mb-2">
+        Tell your handler<br>what kind of pup you are.
+      </h1>
+      <p class="text-[#b89e79] text-lg">
+        An interactive puppy play checklist. Mark your favorites, likes, and hard limits. 
+        Share an anonymous link.
+      </p>
+      <div class="mt-3 flex items-center gap-x-2 text-xs">
+        <div class="px-2.5 py-1 bg-[#221d19] rounded-full border border-[#3f2a1f] text-[#a38b6b]">100% anonymous</div>
+        <div class="px-2.5 py-1 bg-[#221d19] rounded-full border border-[#3f2a1f] text-[#a38b6b]">No accounts • No tracking</div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="mb-5 bg-[#221d19] border border-[#3f2a1f] rounded-2xl p-4">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <div class="font-semibold text-[#c5a87b] mr-1">LEGEND</div>
+        
+        <div onclick="setAllToLevel('none')" class="flex items-center cursor-pointer hover:opacity-80">
+          <div class="legend-dot none"></div>
+          <span class="rating-label">Not set</span>
+        </div>
+        <div onclick="setAllToLevel('fav')" class="flex items-center cursor-pointer hover:opacity-80">
+          <div class="legend-dot fav"></div>
+          <span class="rating-label">Favorite ⭐</span>
+        </div>
+        <div onclick="setAllToLevel('like')" class="flex items-center cursor-pointer hover:opacity-80">
+          <div class="legend-dot like"></div>
+          <span class="rating-label">Like</span>
+        </div>
+        <div onclick="setAllToLevel('int')" class="flex items-center cursor-pointer hover:opacity-80">
+          <div class="legend-dot int"></div>
+          <span class="rating-label">Interested</span>
+        </div>
+        <div onclick="setAllToLevel('no')" class="flex items-center cursor-pointer hover:opacity-80">
+          <div class="legend-dot no"></div>
+          <span class="rating-label">No / Hard limit</span>
+        </div>
+        
+        <div class="flex-1"></div>
+        <div class="text-xs text-[#8a7055]">
+          Click dots in the table • Click legend to mass-set
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="mb-4 flex items-center gap-x-3 text-xs">
+      <div id="filled-count" class="px-3 py-1 rounded-xl bg-[#221d19] border border-[#3f2a1f] font-mono text-[#a38b6b]"></div>
+      <div class="text-[#6f5741] hidden sm:block">Click a dot to choose. Active = bigger + white ring. Legend = bulk set.</div>
+      <div class="text-[#6f5741] sm:hidden text-[10px]">Swipe tables horizontally →</div>
+    </div>
+
+    <!-- Main content: categories -->
+    <div id="categories-container"></div>
+
+    <!-- Share area -->
+    <div id="share-area" class="hidden mt-8 max-w-md bg-[#221d19] border border-amber-900/30 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-2">
+        <div class="uppercase tracking-widest text-xs text-amber-300 font-bold">Shareable link</div>
+      </div>
+      <div class="flex gap-2">
+        <input id="share-url" readonly onclick="this.select()" 
+               class="flex-1 bg-black border border-[#3f2a1f] text-sm font-mono px-3 py-2 rounded-xl text-[#d1c3a8]">
+        <button onclick="copyShareLink()" 
+                class="px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-sm font-bold text-[#1f1814]">
+          Copy
+        </button>
+      </div>
+      <div class="text-xs mt-2 text-[#8a7055]">Anyone with this link sees exactly what you filled. No data is stored on any server.</div>
+    </div>
+
+    <!-- Descriptions -->
+    <div class="mt-10">
+      <button onclick="toggleDescriptions()" 
+              class="flex items-center gap-x-2 text-sm font-semibold px-3 py-1.5 bg-[#221d19] hover:bg-[#2a211b] rounded-xl border border-[#3f2a1f]">
+        <span id="desc-toggle-text">▼ Show full explanations &amp; descriptions</span>
+      </button>
+      
+      <div id="descriptions-panel" class="hidden mt-4 bg-[#1f1a17] border border-[#3f2a1f] rounded-2xl p-6 text-sm grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-12 pt-8 border-t border-[#3f2a1f] flex flex-col md:flex-row gap-y-3 md:items-center justify-between text-xs text-[#8a7055]">
+      <div>
+        Play safe, play well. <span class="text-[#5c4033]">🐾</span> 
+        Respect consent, use safe signals, and communicate limits.
+      </div>
+      <div class="flex items-center gap-x-1">
+        Inspired by KinkSheet • Made for pups &amp; handlers
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Mode Modal -->
+  <div id="quiz-modal" onclick="if (event.target.id === 'quiz-modal') exitQuizMode()" 
+       class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="modal bg-[#1f1a17] border border-[#3f2a1f] rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+      
+      <!-- Quiz header -->
+      <div class="px-6 pt-5 pb-3 flex items-center justify-between bg-[#221d19]">
+        <div>
+          <div class="text-amber-300 text-xs tracking-[1.5px] font-bold">QUIZ MODE</div>
+          <div id="quiz-progress" class="text-sm font-semibold text-[#d1c3a8]"></div>
+        </div>
+        <button onclick="exitQuizMode()" class="text-[#8a7055] hover:text-white text-xl leading-none">×</button>
+      </div>
+      
+      <div class="p-6">
+        <div id="quiz-category" class="text-xs uppercase tracking-widest text-[#a38b6b] mb-1"></div>
+        <div id="quiz-item-name" class="text-2xl leading-tight font-semibold text-[#f5e8d3] mb-1"></div>
+        <div id="quiz-field-label" class="text-sm text-[#b89e79]"></div>
+        <div id="quiz-desc" class="mt-2 text-sm leading-snug text-[#a38b6b] border-l-2 border-[#3f2a1f] pl-3 max-h-24 sm:max-h-32 overflow-y-auto"></div>
+        
+        <div class="my-4">
+          <div class="grid grid-cols-5 gap-3" id="quiz-choices">
+            <!-- populated in JS -->
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <button onclick="quizPrev()" class="flex-1 py-3 rounded-2xl border border-[#3f2a1f] hover:bg-[#2a211b] font-semibold text-sm">← Back</button>
+          <button onclick="quizNext()" class="flex-1 py-3 rounded-2xl bg-[#3f2a1f] hover:bg-[#4a3629] font-semibold text-sm">Skip / Next →</button>
+        </div>
+        
+        <div class="text-center mt-4">
+          <button onclick="exitQuizMode()" class="text-xs text-[#8a7055] hover:text-[#d1c3a8]">Exit quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Mode Modal -->
+  <div id="compare-modal" onclick="if (event.target.id === 'compare-modal') closeCompareMode()"
+       class="hidden fixed inset-0 bg-black/80 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div onclick="event.stopImmediatePropagation()"
+         class="modal bg-[#1f1a17] border border-[#3f2a1f] rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden my-4 sm:my-0">
+
+      <div class="px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between bg-[#221d19]">
+        <div>
+          <div class="text-amber-300 text-xs tracking-[1.5px] font-bold">COMPARE</div>
+          <div class="text-sm font-semibold text-[#d1c3a8]">Two sheets · compatibility map</div>
+        </div>
+        <button onclick="closeCompareMode()" class="text-[#8a7055] hover:text-white text-xl leading-none px-1" aria-label="Close">×</button>
+      </div>
+
+      <!-- Setup -->
+      <div id="compare-setup" class="p-5 sm:p-6 space-y-5">
+        <p class="text-sm text-[#a38b6b] leading-relaxed">
+          Paste two TailCheck links (or use your current sheet as A). See matches, hard-limit conflicts, and what to discuss.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Sheet A -->
+          <div class="rounded-2xl border border-[#3f2a1f] bg-[#221d19] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-[#c5a87b]" for="cmp-label-a">Sheet A</label>
+              <input id="cmp-label-a" type="text" maxlength="24" placeholder="e.g. Pup"
+                     class="w-28 bg-black border border-[#3f2a1f] text-xs px-2 py-1 rounded-lg text-[#d1c3a8] placeholder:text-[#5c4033]">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="useCurrentAsSheet('a')"
+                      class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#3f2a1f] hover:bg-[#4a3629] border border-[#5c4033] text-[#e8d9c0]">
+                Use my current sheet
+              </button>
+            </div>
+            <textarea id="cmp-link-a" rows="3" placeholder="Paste share link or #s=..."
+                      class="w-full bg-black border border-[#3f2a1f] text-xs font-mono px-3 py-2 rounded-xl text-[#d1c3a8] placeholder:text-[#5c4033] resize-y min-h-[4.5rem]"></textarea>
+            <div id="cmp-status-a" class="text-[11px] text-[#6f5741]"></div>
+          </div>
+
+          <!-- Sheet B -->
+          <div class="rounded-2xl border border-[#3f2a1f] bg-[#221d19] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-[#c5a87b]" for="cmp-label-b">Sheet B</label>
+              <input id="cmp-label-b" type="text" maxlength="24" placeholder="e.g. Handler"
+                     class="w-28 bg-black border border-[#3f2a1f] text-xs px-2 py-1 rounded-lg text-[#d1c3a8] placeholder:text-[#5c4033]">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="useCurrentAsSheet('b')"
+                      class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#3f2a1f] hover:bg-[#4a3629] border border-[#5c4033] text-[#e8d9c0]">
+                Use my current sheet
+              </button>
+            </div>
+            <textarea id="cmp-link-b" rows="3" placeholder="Paste their share link or #s=..."
+                      class="w-full bg-black border border-[#3f2a1f] text-xs font-mono px-3 py-2 rounded-xl text-[#d1c3a8] placeholder:text-[#5c4033] resize-y min-h-[4.5rem]"></textarea>
+            <div id="cmp-status-b" class="text-[11px] text-[#6f5741]"></div>
+          </div>
+        </div>
+
+        <div id="compare-setup-error" class="hidden text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-xl px-3 py-2"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="runCompare()"
+                  class="flex-1 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 font-bold text-sm text-[#1f1814]">
+            Compare sheets
+          </button>
+          <button type="button" onclick="closeCompareMode()"
+                  class="sm:w-auto px-5 py-3 rounded-2xl border border-[#3f2a1f] hover:bg-[#2a211b] font-semibold text-sm text-[#a38b6b]">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="compare-results" class="hidden">
+        <div class="px-5 sm:px-6 pt-4 pb-3 space-y-4 border-b border-[#2a211b]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm text-[#b89e79]">
+              <span id="cmp-name-a" class="font-semibold text-[#f5e8d3]">A</span>
+              <span class="text-[#6f5741]"> vs </span>
+              <span id="cmp-name-b" class="font-semibold text-[#f5e8d3]">B</span>
+            </div>
+            <button type="button" onclick="backToCompareSetup()"
+                    class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#3f2a1f] hover:bg-[#2a211b] text-[#a38b6b]">
+              ← Edit links
+            </button>
+          </div>
+
+          <div id="cmp-stats" class="flex flex-wrap gap-2"></div>
+
+          <div id="cmp-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="cmp-list" class="max-h-[min(55vh,480px)] overflow-y-auto"></div>
+
+        <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row gap-2 border-t border-[#2a211b] bg-[#221d19]">
+          <button type="button" onclick="exportCompareAsText()"
+                  class="flex-1 py-2.5 rounded-xl bg-[#3f2a1f] hover:bg-[#4a3629] border border-[#5c4033] font-semibold text-sm">
+            📄 Copy summary as text
+          </button>
+          <button type="button" onclick="closeCompareMode()"
+                  class="sm:w-auto px-5 py-2.5 rounded-xl border border-[#3f2a1f] hover:bg-[#2a211b] font-semibold text-sm text-[#a38b6b]">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind script
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#f59e0b');
+    }
+
+    // Data model - Puppy Play focused
+    const CATEGORIES = [
+      {
+        key: "gear",
+        title: "Pup Gear",
+        color: "#5c4033",
+        fields: ["Wearing", "On Partner"],
+        kinks: [
+          { name: "Pup hood / mask", desc: "Full head covering with ears, snout, and muzzle look. Transforms headspace instantly." },
+          { name: "Puppy ears", desc: "Perky or floppy ears on a headband, clip, or built into a hood — soft signal that pup mode is on." },
+          { name: "Tail plug (insertable)", desc: "Classic wagging tail worn as an insertable plug (silicone, glass, or other). Consent, lube, and aftercare matter." },
+          { name: "Collar (basic)", desc: "Leather, biothane, or nylon collar. Everyday symbol of being a pup / being owned." },
+          { name: "Collar + tags / bell", desc: "Custom name tags, jingle bells, or lockable tags that jingle and mark identity." },
+          { name: "Leash", desc: "Short traffic lead or long training leash for walks, control, and heel work." },
+          { name: "Paw mitts", desc: "Mitts that force paw-like hands — harder to grab, easier to stay in pup headspace." },
+          { name: "Body / chest harness", desc: "Tactical, neoprene, or leather X-harness for control points and a full pup silhouette." },
+          { name: "Muzzle (soft or cage)", desc: "Soft fabric or cage muzzle — for headspace, quiet, or preventing bites. Never leave unattended if breathing is restricted." },
+          { name: "Knee pads", desc: "Padding for long crawls and floor time — comfort and safety for real pup sessions." },
+          { name: "Tail wagging accessories", desc: "Motorized, weighted, or remote-wag tails that move without constant hand help." },
+          { name: "Full pup socks / paw shoes", desc: "Padded socks or paw-shaped shoes that hide human feet and make crawling or standing feel more animal." }
+        ]
+      },
+      {
+        key: "training",
+        title: "Training & Commands",
+        color: "#4a3729",
+        fields: ["As Pup", "As Handler"],
+        kinks: [
+          { name: "Sit / Stay / Heel", desc: "Core obedience: sit on command, hold stay, and heel beside the handler on leash or free." },
+          { name: "Speak / Quiet / Bark", desc: "Vocal control — bark on cue, go quiet on command, or use barks instead of words." },
+          { name: "Roll over / Play dead / Beg", desc: "Classic tricks: expose the belly, freeze “dead,” or sit up and beg for treats or attention." },
+          { name: "Present / Show", desc: "Pose on command for inspection, photos, or showing off gear and posture." },
+          { name: "Crawl only", desc: "No standing or bipedal walking — floor-only movement for the whole scene or session." },
+          { name: "Fetch / Retrieve", desc: "Bring toys, balls, or household items back to the handler on command." },
+          { name: "Positive reinforcement", desc: "Rewards for good behavior: treats, head pets, praise, play, or privileges." },
+          { name: "Correction & discipline", desc: "Mild corrections when rules are broken — voice, leash pops, time-outs, or light physical cues. Negotiate intensity." },
+          { name: "Clicker training", desc: "Marker-based training: click (or verbal marker) the exact moment of a good behavior, then reward." },
+          { name: "Daily pup protocol", desc: "Standing rules and routines — how to greet, where to wait, meal/crate times, and default positions." }
+        ]
+      },
+      {
+        key: "play",
+        title: "Play & Activities",
+        color: "#3f2a1f",
+        fields: ["General"],
+        kinks: [
+          { name: "Fetch & toy chasing", desc: "Running after balls, ropes, squeakers, or frisbees — high energy and pure play drive." },
+          { name: "Tug-of-war", desc: "Classic power-struggle game with a rope or toy; can be pure fun or light dominance play." },
+          { name: "Leash walks (indoors)", desc: "Handler-led walks around the house or play space — practice heel, stops, and floor exploration on lead." },
+          { name: "Outdoor / discreet public walk", desc: "Collar and leash (or subtle gear) in the outside world, stealth or semi-open. Risk-aware and negotiated." },
+          { name: "Agility & obstacles", desc: "Jumps, tunnels, weave poles, or homemade courses — sporty pup play with clear commands." },
+          { name: "Crate / kennel time (relax)", desc: "Cozy, voluntary crate time to rest, settle, or decompress — not necessarily locked or punitive." },
+          { name: "Eating from bowl", desc: "Meals or snacks from a floor bowl, often on all fours — reinforces pup role and service." },
+          { name: "Drinking from bowl", desc: "Water from a bowl instead of a glass — simple, daily immersion in pup mode." },
+          { name: "Puppy pile / cuddle puddle", desc: "Two or more pups (or pup + handler) piled up for warmth, nuzzling, and low-key affection." },
+          { name: "Belly rubs & ear scritches", desc: "Long, focused pets on belly, ears, and head — pure bliss and reward for most pups." },
+          { name: "Grooming & brushing", desc: "Being brushed, wiped, cleaned, or “groomed” like a show dog — care, control, and intimacy." },
+          { name: "Playful mounting / humping", desc: "Humping toys, pillows, or people as dominance, excitement, or horny pup energy. Always negotiate targets and intensity." },
+          { name: "Rough & tumble wrestling", desc: "Play-fighting on the floor — rolling, pinning, growling, and mock dominance without real intent to harm." },
+          { name: "Napping in pup space", desc: "Drifting off in collar/gear, on a bed, mat, or crate — staying in role through rest and quiet time." }
+        ]
+      },
+      {
+        key: "dynamics",
+        title: "Handler Dynamics",
+        color: "#5c4033",
+        fields: ["As Pup", "As Handler"],
+        kinks: [
+          { name: "Being collared / owned", desc: "The ritual of the collar going on — symbolic ownership, belonging, and “you are my pup.”" },
+          { name: "Inspection & check-ups", desc: "Handler looks over body, gear, posture, and hygiene — clinical, proud, or teasing tone as negotiated." },
+          { name: "Praise & \"good pup\"", desc: "Warm verbal affirmation, nicknames, and head pats when the pup does well." },
+          { name: "Degradation / \"bad dog\"", desc: "Scolding, disappointment, or name-calling when the pup misbehaves — tone and limits must be clear." },
+          { name: "Affection & petting sessions", desc: "Long stretches of pure care: lap time, stroking, quiet talk, no tasks — bonding without performance pressure." },
+          { name: "Service tasks", desc: "Useful pup jobs: fetch items, guard a door, carry light things, wait by the handler’s side." },
+          { name: "Showing off your pup", desc: "Parading, posing, or introducing the pup to others (friends, pack, events) with pride." },
+          { name: "Structured pup time", desc: "Scheduled sessions with start/end, rules, and a clear switch in/out of headspace." }
+        ]
+      },
+      {
+        key: "pack",
+        title: "Pack & Social",
+        color: "#463426",
+        fields: ["General"],
+        kinks: [
+          { name: "Multi-pup play", desc: "Two or more pups playing together — wrestling, pile, fetch, or shared handler attention." },
+          { name: "Pack hierarchy", desc: "Agreed roles (alpha, beta, omega, etc.) that shape who leads, follows, or serves in the pack." },
+          { name: "Shared handler scenes", desc: "One pup with multiple handlers, or one handler with multiple pups — attention and rules negotiated up front." },
+          { name: "Puppy shows / judged", desc: "Informal “shows”: gait, pose, gear, and manners scored or commented on for fun or ego." },
+          { name: "Meeting other pups", desc: "First contact and socializing in pup space — sniff, play bow, and learning each other’s signals." },
+          { name: "Group training drills", desc: "Several pups practicing the same commands together — sit, stay, heel lines, and synchronized tricks." }
+        ]
+      },
+      {
+        key: "restraint",
+        title: "Restraints & Confinement",
+        color: "#3d2b1f",
+        fields: ["On Self", "On Partner"],
+        kinks: [
+          { name: "Full pup encasement", desc: "Hood + mitts + harness + tail (and often more) worn together so the body reads fully as pup." },
+          { name: "Crate / cage lock-in", desc: "Locked in a crate or cage for a set time — security, helplessness, or enforced rest. Safety plan required." },
+          { name: "Tethering / stake out", desc: "Leash fixed to furniture, a post, or a stake so the pup can move only within a short radius." },
+          { name: "Paw mitts + limited hands", desc: "Mitts left on so the pup cannot use fingers — needs handler help for water, gear, and bathroom breaks." },
+          { name: "Hood sensory play", desc: "Hood that softens sight/sound and pushes focus onto smell, touch, and handler voice." },
+          { name: "Leash secured to object", desc: "Clip the leash to a desk, bed, or ring so the pup stays put while the handler moves around." },
+          { name: "Forced crawling only", desc: "Hands-and-knees enforced with rules or restraints — standing is not allowed until released." },
+          { name: "Overnight crating", desc: "Sleeping locked or nested in a crate for part or all of the night. Only with full consent, ventilation, and exit plans." }
+        ]
+      },
+      {
+        key: "sensory",
+        title: "Sensory & Body Play",
+        color: "#4d392b",
+        fields: ["Receiving", "Giving"],
+        kinks: [
+          { name: "Tail play / wagging", desc: "Moving, lifting, or gently tugging the tail for reaction, tease, or wag-training — never yank hard on insertables." },
+          { name: "Ear scritches & head pets", desc: "Focused scratching and stroking of ears, scalp, and neck — classic “good pup” body language." },
+          { name: "Licking & grooming", desc: "Face washing, neck/shoulder licks, or body cleaning with the tongue — messy, intimate, animal." },
+          { name: "Scent play / sniffing", desc: "Exploring scent: socks, pits, crotch, gear, blankets, or the handler’s skin as a pup would." },
+          { name: "Nuzzling & headbutts", desc: "Soft nose bumps, cheek rubs, and head presses to ask for attention or show affection." },
+          { name: "Paw worship", desc: "Kissing, licking, holding, or focusing on paws/feet as part of pup or handler service energy." },
+          { name: "Full body petting marathon", desc: "Long, continuous full-body strokes — almost meditative — until the pup is melted and floaty." },
+          { name: "Bark & whine only", desc: "No human words for a stretch of time — only barks, whines, growls, and body language." }
+        ]
+      },
+      {
+        key: "scenarios",
+        title: "Puppy Scenarios",
+        color: "#2c211c",
+        fields: ["General"],
+        kinks: [
+          { name: "Soft / nurturing pet play", desc: "Gentle, loving, cozy pup time — care, praise, and low stress over intensity or pain." },
+          { name: "Hard / feral pet play", desc: "Instinctual, rough, wild energy — growls, wrestling, less “cute dog,” more animal drive." },
+          { name: "Show dog performance", desc: "Groomed, posed, and trotted like a competition dog — manners, gait, and looking sharp on display." },
+          { name: "Human furniture (pup)", desc: "Used as a footrest, table, pillow, or seat while staying in pup role — objectification with aftercare." },
+          { name: "Discreet public pup", desc: "Subtle signals in public: collar, tags, remote tail, or private commands — others may not know." },
+          { name: "Capture / kidnapping play", desc: "Consensual “abduction” into pup space — surprise gear-up, crate, or forced crawl after clear pre-negotiation." },
+          { name: "Adoption / auction scene", desc: "Being “sold,” chosen, or adopted in roleplay — bidding, paperwork play, or new-owner introduction." },
+          { name: "Sleepover pup", desc: "Spending the night (or a long evening) as pup — dinner, crate, morning walk, and delayed de-role." },
+          { name: "Territory marking (watersports)", desc: "Pee play framed as scent marking territory. High hygiene/risk; only with explicit, enthusiastic consent." },
+          { name: "Puppy in chastity", desc: "Cock/cage or other chastity while in pup mode — desire redirected into service, play, or frustration." }
+        ]
+      }
+    ]
+
+    // Rating levels
+    const LEVELS = [
+      { id: "none", label: "Not set", color: "#444", short: "—" },
+      { id: "fav",   label: "Favorite", color: "#f59e0b", short: "★" },
+      { id: "like",  label: "Like", color: "#22c55e", short: "+" },
+      { id: "int",   label: "Interested", color: "#3b82f6", short: "?" },
+      { id: "no",    label: "No", color: "#ef4444", short: "✕" }
+    ]
+
+    let state = {} // key: "gear::Pup hood / mask" => "fav"
+
+    function getItemKey(catKey, itemName) {
+      return `${catKey}::${itemName}`
+    }
+
+    function renderAll() {
+      const container = document.getElementById("categories-container")
+      container.innerHTML = ""
+
+      CATEGORIES.forEach(cat => {
+        const section = document.createElement("div")
+        section.className = `kink-category bg-[#1c1815]`
+        
+        // Header
+        const header = document.createElement("div")
+        header.className = `section-header px-4 py-2 flex items-center gap-2`
+        header.innerHTML = `
+          <span class="paw">🐾</span>
+          <span class="font-bold tracking-wider">${cat.title}</span>
+        `
+        section.appendChild(header)
+
+        // Table
+        const tableWrap = document.createElement("div")
+        tableWrap.className = "overflow-x-auto w-full"
+        const table = document.createElement("table")
+        table.className = "kink-table w-full"
+
+        // Build thead
+        let theadHTML = "<thead><tr>"
+        theadHTML += `<th class="item-th">Item</th>`
+        cat.fields.forEach(f => {
+          theadHTML += `<th class="text-center whitespace-nowrap">${f}</th>`
+        })
+        theadHTML += "</tr></thead>"
+        table.innerHTML = theadHTML
+
+        const tbody = document.createElement("tbody")
+
+        cat.kinks.forEach(kink => {
+          const row = document.createElement("tr")
+          row.className = "kink-row"
+
+          // Name cell
+          const nameTd = document.createElement("td")
+          nameTd.className = "kink-name"
+          nameTd.innerHTML = `
+            <div class="font-medium">${kink.name}</div>
+            ${kink.desc ? `<div class="item-desc mt-px">${kink.desc}</div>` : ""}
+          `
+          row.appendChild(nameTd)
+
+          // Choice cells (one per field/column)
+          cat.fields.forEach((field, idx) => {
+            const key = getItemKey(cat.key, kink.name) + (cat.fields.length > 1 ? `::${idx}` : "")
+            const current = state[key]   // undefined = no selection yet
+
+            const choicesDiv = document.createElement("div")
+            choicesDiv.className = "flex justify-center gap-1"
+            choicesDiv.dataset.key = key
+
+            LEVELS.forEach(lvl => {
+              const isSelected = current && current === lvl.id
+              const dot = document.createElement("div")
+              dot.className = `choice ${lvl.id} ${isSelected ? "selected" : ""}`
+              dot.title = lvl.label
+              dot.dataset.level = lvl.id
+
+              dot.addEventListener("click", () => {
+                selectChoice(key, lvl.id, dot)
+              })
+
+              choicesDiv.appendChild(dot)
+            })
+
+            const td = document.createElement("td")
+            td.className = "choices-cell"
+            td.appendChild(choicesDiv)
+            row.appendChild(td)
+          })
+
+          tbody.appendChild(row)
+        })
+
+        table.appendChild(tbody)
+        tableWrap.appendChild(table)
+        section.appendChild(tableWrap)
+        container.appendChild(section)
+      })
+      updateFilledCount()
+    }
+
+    function updateFilledCount() {
+      const el = document.getElementById("filled-count")
+      if (!el) return
+      
+      let total = 0
+      let filled = 0
+      
+      CATEGORIES.forEach(cat => {
+        cat.kinks.forEach(kink => {
+          if (cat.fields.length === 1) {
+            total++
+            const k = getItemKey(cat.key, kink.name)
+            if (state[k] && state[k] !== "none") filled++
+          } else {
+            cat.fields.forEach((_, idx) => {
+              total++
+              const k = getItemKey(cat.key, kink.name) + `::${idx}`
+              if (state[k] && state[k] !== "none") filled++
+            })
+          }
+        })
+      })
+      
+      el.innerHTML = `<span class="text-amber-300 font-semibold">${filled}</span> / ${total} rated`
+    }
+
+    // Select a rating for a specific key
+    function selectChoice(key, levelId, element) {
+      const container = element.parentElement
+      
+      // Toggle off if clicking the already selected option
+      const currentlySelected = container.querySelector(".selected")
+      const isSame = currentlySelected === element
+      
+      Array.from(container.children).forEach(c => c.classList.remove("selected"))
+      
+      if (isSame || levelId === "none") {
+        // Clear selection (clicking gray or re-clicking the active one)
+        delete state[key]
+      } else {
+        element.classList.add("selected")
+        state[key] = levelId
+      }
+      
+      updateFilledCount()
+      
+      // Optional: subtle flash
+      container.style.transition = "none"
+      container.style.backgroundColor = "rgba(245, 158, 11, 0.08)"
+      setTimeout(() => {
+        container.style.backgroundColor = ""
+      }, 160)
+    }
+
+    // Mass set all to a level (from legend)
+    function setAllToLevel(levelId) {
+      if (!confirm(`Set ALL items to "${LEVELS.find(l => l.id === levelId).label}"?`)) return
+      
+      // Clear everything first if going to none
+      if (levelId === "none") {
+        state = {}
+      } else {
+        // Walk every possible key and set
+        CATEGORIES.forEach(cat => {
+          cat.kinks.forEach(kink => {
+            if (cat.fields.length === 1) {
+              const key = getItemKey(cat.key, kink.name)
+              state[key] = levelId
+            } else {
+              cat.fields.forEach((_, idx) => {
+                const key = getItemKey(cat.key, kink.name) + `::${idx}`
+                state[key] = levelId
+              })
+            }
+          })
+        })
+      }
+      
+      renderAll()
+      updateFilledCount()
+    }
+
+    function resetAll() {
+      if (!confirm("Clear everything and start fresh?")) return
+      state = {}
+      localStorage.removeItem(STORAGE_KEY)
+      localStorage.removeItem(STORAGE_KEY_LEGACY)
+      document.getElementById("share-area").classList.add("hidden")
+      renderAll()
+      updateFilledCount()
+    }
+
+    // —— Encode / decode share payloads (shared by Link, Load, Compare) ——
+    function compactState(src) {
+      const compact = {}
+      Object.keys(src || {}).forEach(k => {
+        if (src[k] && src[k] !== "none") compact[k] = src[k]
+      })
+      return compact
+    }
+
+    function encodeState(src) {
+      const json = JSON.stringify(compactState(src))
+      return btoa(unescape(encodeURIComponent(json)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "")
+    }
+
+    function decodeEncodedPayload(encoded) {
+      let e = String(encoded || "").trim()
+      e = e.replace(/-/g, "+").replace(/_/g, "/")
+      while (e.length % 4) e += "="
+      const json = decodeURIComponent(escape(atob(e)))
+      const loaded = JSON.parse(json)
+      const out = {}
+      Object.keys(loaded || {}).forEach(k => {
+        if (loaded[k] && loaded[k] !== "none") out[k] = loaded[k]
+      })
+      return out
+    }
+
+    /** Extract #s= payload from full URL, hash, or raw encoded string. Returns state or null. */
+    function parseSheetFromInput(input) {
+      if (!input || !String(input).trim()) return null
+      let raw = String(input).trim()
+
+      // Full URL or anything containing #s=
+      if (raw.includes("#s=")) {
+        raw = raw.split("#s=")[1]
+      } else if (raw.includes("s=")) {
+        // ?s= or bare s=
+        const idx = raw.indexOf("s=")
+        raw = raw.slice(idx + 2)
+      } else if (raw.startsWith("#")) {
+        raw = raw.slice(1)
+        if (raw.startsWith("s=")) raw = raw.slice(2)
+      }
+
+      // Drop query leftovers after payload
+      raw = raw.split("&")[0].split("?")[0].trim()
+      if (!raw) return null
+
+      try {
+        return decodeEncodedPayload(raw)
+      } catch (e) {
+        console.warn("parseSheetFromInput failed", e)
+        return null
+      }
+    }
+
+    function countRated(src) {
+      return Object.keys(compactState(src)).length
+    }
+
+    // Generate compact share link
+    function getShareLink() {
+      const encoded = encodeState(state)
+      const url = location.origin + location.pathname + "#s=" + encoded
+      
+      // Update location (for easy copy paste of full url)
+      history.replaceState(null, "", "#s=" + encoded)
+      
+      // Show UI
+      const area = document.getElementById("share-area")
+      const input = document.getElementById("share-url")
+      input.value = url
+      area.classList.remove("hidden")
+      
+      // Copy immediately
+      navigator.clipboard.writeText(url).then(() => {
+        input.value = "✓ Copied to clipboard!"
+        setTimeout(() => {
+          if (input) input.value = url
+        }, 1400)
+      }).catch(() => {
+        // fallback
+        input.select()
+      })
+    }
+
+    function promptLoadLink() {
+      const url = prompt("Paste a TailCheck share link (or just the #s=... part):")
+      if (!url) return
+
+      const loaded = parseSheetFromInput(url)
+      if (!loaded) {
+        alert("Link format not recognized. It should contain #s=...")
+        return
+      }
+
+      state = loaded
+      const encoded = encodeState(state)
+      history.replaceState(null, "", "#s=" + encoded)
+      renderAll()
+      updateFilledCount()
+      saveToLocal()
+      const area = document.getElementById("share-area")
+      const input = document.getElementById("share-url")
+      input.value = location.origin + location.pathname + "#s=" + encoded
+      area.classList.remove("hidden")
+    }
+
+    function exportAsText() {
+      let lines = []
+      lines.push("🐾 TailCheck — Puppy Play Preferences")
+      lines.push("Generated: " + new Date().toLocaleDateString())
+      lines.push("")
+
+      CATEGORIES.forEach(cat => {
+        lines.push(`## ${cat.title}`)
+        cat.kinks.forEach(kink => {
+          const baseKey = getItemKey(cat.key, kink.name)
+          
+          if (cat.fields.length === 1) {
+            const val = state[baseKey]
+            const label = val ? LEVELS.find(l => l.id === val)?.label || val : "—"
+            lines.push(`  • ${kink.name}: ${label}`)
+          } else {
+            let row = `  • ${kink.name}: `
+            const parts = []
+            cat.fields.forEach((field, idx) => {
+              const k = baseKey + `::${idx}`
+              const val = state[k]
+              const lbl = val ? LEVELS.find(l => l.id === val)?.label || val : "—"
+              parts.push(`${field}=${lbl}`)
+            })
+            lines.push(row + parts.join(" | "))
+          }
+        })
+        lines.push("")
+      })
+      
+      const text = lines.join("\n")
+      
+      navigator.clipboard.writeText(text).then(() => {
+        const btns = [...document.querySelectorAll("button")]
+        const origTexts = []
+        // simple feedback
+        alert("Exported as text and copied to clipboard!\n\nYou can paste this anywhere.")
+      }).catch(() => {
+        // fallback: show in prompt
+        prompt("Copy the text below:", text)
+      })
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("share-url")
+      if (!input) return
+      navigator.clipboard.writeText(input.value).then(() => {
+        const original = input.value
+        input.value = "Copied!"
+        setTimeout(() => { input.value = original }, 1200)
+      })
+    }
+
+    // Load state from URL hash
+    function loadFromHash() {
+      const hash = location.hash
+      if (!hash || !hash.startsWith("#s=")) return false
+      
+      try {
+        const loaded = parseSheetFromInput(hash)
+        if (!loaded) return false
+        state = loaded
+        return true
+      } catch (e) {
+        console.warn("Failed to parse TailCheck hash", e)
+        return false
+      }
+    }
+
+    // Persist to localStorage (migrate from legacy PupSheet key)
+    const STORAGE_KEY = "tailcheck-state"
+    const STORAGE_KEY_LEGACY = "pupstate"
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+        // Drop legacy key once we've written under the new name
+        if (localStorage.getItem(STORAGE_KEY_LEGACY) !== null) {
+          localStorage.removeItem(STORAGE_KEY_LEGACY)
+        }
+      } catch(e) {}
+    }
+
+    function loadFromLocal() {
+      try {
+        let saved = localStorage.getItem(STORAGE_KEY)
+        if (!saved) {
+          saved = localStorage.getItem(STORAGE_KEY_LEGACY)
+          if (saved) {
+            // Migrate PupSheet → TailCheck on first load
+            localStorage.setItem(STORAGE_KEY, saved)
+            localStorage.removeItem(STORAGE_KEY_LEGACY)
+          }
+        }
+        if (saved) {
+          state = JSON.parse(saved)
+        }
+      } catch(e) {}
+    }
+
+    // Descriptions panel
+    let descriptionsVisible = false
+    
+    function toggleDescriptions() {
+      const panel = document.getElementById("descriptions-panel")
+      const toggleText = document.getElementById("desc-toggle-text")
+      
+      descriptionsVisible = !descriptionsVisible
+      
+      if (descriptionsVisible) {
+        panel.classList.remove("hidden")
+        toggleText.textContent = "▲ Hide explanations"
+        renderDescriptions()
+      } else {
+        panel.classList.add("hidden")
+        toggleText.textContent = "▼ Show full explanations & descriptions"
+      }
+    }
+    
+    function renderDescriptions() {
+      const panel = document.getElementById("descriptions-panel")
+      panel.innerHTML = ""
+      
+      CATEGORIES.forEach(cat => {
+        const block = document.createElement("div")
+        let html = `<div class="font-bold mb-1 text-[#c5a87b]">${cat.title}</div><ul class="space-y-1">`
+        
+        cat.kinks.forEach(item => {
+          html += `<li><span class="font-medium text-[#d1c3a8]">${item.name}</span>`
+          if (item.desc) html += ` — <span class="text-[#8a7055]">${item.desc}</span>`
+          html += `</li>`
+        })
+        
+        html += "</ul>"
+        block.innerHTML = html
+        panel.appendChild(block)
+      })
+    }
+
+    // ===== QUIZ MODE =====
+    let quizItems = []
+    let quizIndex = 0
+    
+    function buildQuizItems() {
+      quizItems = []
+      CATEGORIES.forEach(cat => {
+        cat.kinks.forEach(kink => {
+          if (cat.fields.length === 1) {
+            const key = getItemKey(cat.key, kink.name)
+            quizItems.push({
+              key,
+              catTitle: cat.title,
+              name: kink.name,
+              desc: kink.desc || "",
+              fieldLabel: cat.fields[0],
+              fieldIndex: null
+            })
+          } else {
+            cat.fields.forEach((field, idx) => {
+              const key = getItemKey(cat.key, kink.name) + `::${idx}`
+              quizItems.push({
+                key,
+                catTitle: cat.title,
+                name: kink.name,
+                desc: kink.desc || "",
+                fieldLabel: field,
+                fieldIndex: idx
+              })
+            })
+          }
+        })
+      })
+    }
+    
+    function enterQuizMode() {
+      buildQuizItems()
+      if (quizItems.length === 0) return
+      
+      // Start from beginning or first unanswered
+      quizIndex = 0
+      for (let i = 0; i < quizItems.length; i++) {
+        if (!state[quizItems[i].key] || state[quizItems[i].key] === "none") {
+          quizIndex = i
+          break
+        }
+      }
+      
+      document.getElementById("quiz-modal").classList.remove("hidden")
+      document.getElementById("quiz-modal").classList.add("flex")
+      renderQuizQuestion()
+    }
+    
+    function exitQuizMode() {
+      const modal = document.getElementById("quiz-modal")
+      modal.classList.remove("flex")
+      modal.classList.add("hidden")
+      renderAll() // refresh any changes
+    }
+    
+    function renderQuizQuestion() {
+      if (quizIndex < 0) quizIndex = 0
+      if (quizIndex >= quizItems.length) quizIndex = quizItems.length - 1
+      
+      const q = quizItems[quizIndex]
+      const currentLevel = state[q.key]   // undefined = nothing selected yet
+      
+      // Header info
+      document.getElementById("quiz-category").textContent = q.catTitle.toUpperCase()
+      document.getElementById("quiz-item-name").textContent = q.name
+      document.getElementById("quiz-field-label").textContent = q.fieldLabel
+      
+      // Description (full explanation)
+      const descEl = document.getElementById("quiz-desc")
+      if (descEl) {
+        if (q.desc && q.desc.trim()) {
+          descEl.textContent = q.desc
+          descEl.style.display = "block"
+        } else {
+          descEl.textContent = ""
+          descEl.style.display = "none"
+        }
+      }
+      
+      // Progress
+      document.getElementById("quiz-progress").textContent = 
+        `${quizIndex + 1} / ${quizItems.length}`
+      
+      // Choices
+      const container = document.getElementById("quiz-choices")
+      container.innerHTML = ""
+      
+      LEVELS.forEach(lvl => {
+        const isActive = currentLevel && currentLevel === lvl.id
+        const btn = document.createElement("button")
+        btn.className = `
+          flex flex-col items-center justify-center rounded-2xl py-4 border text-sm font-semibold
+          transition-all active:scale-[0.985]
+          ${isActive ? 'ring-2 ring-offset-2 ring-offset-[#1f1a17] ring-white border-white' : 'border-[#3f2a1f] hover:bg-[#2a211b]'}
+        `
+        btn.innerHTML = `
+          <div class="w-7 h-7 rounded-full mb-2" style="background:${lvl.color}; border: 2px solid #222"></div>
+          <div class="text-xs">${lvl.label}</div>
+        `
+        
+        if (lvl.id === "none") {
+          btn.onclick = () => {
+            delete state[q.key]
+            saveToLocal()
+            quizNext(true)
+          }
+        } else {
+          btn.onclick = () => {
+            state[q.key] = lvl.id
+            saveToLocal()
+            quizNext(true)
+          }
+        }
+        
+        container.appendChild(btn)
+      })
+    }
+    
+    function quizNext(auto = false) {
+      quizIndex++
+      if (quizIndex >= quizItems.length) {
+        exitQuizMode()
+        return
+      }
+      renderQuizQuestion()
+    }
+    
+    function quizPrev() {
+      quizIndex--
+      if (quizIndex < 0) quizIndex = 0
+      renderQuizQuestion()
+    }
+
+    // ═══════════════════════════════════════════
+    // Compare two sheets
+    // ═══════════════════════════════════════════
+    const POSITIVE = new Set(["fav", "like", "int"])
+    const CMP_FILTERS = [
+      { id: "all", label: "All rated" },
+      { id: "match", label: "Matches" },
+      { id: "conflict", label: "Conflicts" },
+      { id: "discuss", label: "Discuss" },
+      { id: "one-sided", label: "One-sided" },
+      { id: "shared-no", label: "Shared No" }
+    ]
+
+    let cmpStateA = null
+    let cmpStateB = null
+    let cmpLabelA = "A"
+    let cmpLabelB = "B"
+    let cmpRows = []
+    let cmpFilter = "all"
+    let cmpStats = null
+
+    function normalizeLevel(v) {
+      if (!v || v === "none") return "none"
+      return v
+    }
+
+    function levelLabel(id) {
+      if (!id || id === "none") return "Not set"
+      return LEVELS.find(l => l.id === id)?.label || id
+    }
+
+    function levelPillHtml(id) {
+      const lvl = normalizeLevel(id)
+      return `<span class="cmp-level-pill ${lvl}">${escapeHtml(levelLabel(lvl))}</span>`
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+    }
+
+    function classifyPair(a, b) {
+      const la = normalizeLevel(a)
+      const lb = normalizeLevel(b)
+
+      if (la === "none" && lb === "none") {
+        return { kind: "both-unset", label: "Both unset", badge: "discuss", priority: 99 }
+      }
+
+      // Hard conflict: one No, other positive
+      if ((la === "no" && POSITIVE.has(lb)) || (lb === "no" && POSITIVE.has(la))) {
+        return { kind: "conflict", label: "Conflict", badge: "conflict", priority: 0 }
+      }
+
+      // Shared hard limit
+      if (la === "no" && lb === "no") {
+        return { kind: "shared-no", label: "Shared No", badge: "shared-no", priority: 4 }
+      }
+
+      // Both positive (fav / like / int)
+      if (POSITIVE.has(la) && POSITIVE.has(lb)) {
+        if (la === lb) {
+          return { kind: "match", label: "Match", badge: "match", priority: 1 }
+        }
+        // fav vs like = still a soft match; fav/like vs int = discuss intensity
+        if ((la === "int" && (lb === "fav" || lb === "like")) ||
+            (lb === "int" && (la === "fav" || la === "like"))) {
+          return { kind: "discuss", label: "Intensity gap", badge: "discuss", priority: 2 }
+        }
+        // fav vs like
+        return { kind: "match", label: "Aligned", badge: "match", priority: 1 }
+      }
+
+      // One No, other unset
+      if ((la === "no" && lb === "none") || (lb === "no" && la === "none")) {
+        return { kind: "discuss", label: "Limit on one side", badge: "discuss", priority: 2 }
+      }
+
+      // One positive, other unset
+      if ((POSITIVE.has(la) && lb === "none") || (POSITIVE.has(lb) && la === "none")) {
+        return { kind: "one-sided", label: "One-sided", badge: "one-sided", priority: 3 }
+      }
+
+      return { kind: "discuss", label: "Discuss", badge: "discuss", priority: 2 }
+    }
+
+    function buildAllCompareItems() {
+      const items = []
+      CATEGORIES.forEach(cat => {
+        cat.kinks.forEach(kink => {
+          if (cat.fields.length === 1) {
+            items.push({
+              key: getItemKey(cat.key, kink.name),
+              catTitle: cat.title,
+              name: kink.name,
+              field: null
+            })
+          } else {
+            cat.fields.forEach((field, idx) => {
+              items.push({
+                key: getItemKey(cat.key, kink.name) + `::${idx}`,
+                catTitle: cat.title,
+                name: kink.name,
+                field
+              })
+            })
+          }
+        })
+      })
+      return items
+    }
+
+    function buildCompareRows(stateA, stateB) {
+      const items = buildAllCompareItems()
+      const rows = []
+
+      items.forEach(item => {
+        const a = normalizeLevel(stateA[item.key])
+        const b = normalizeLevel(stateB[item.key])
+        if (a === "none" && b === "none") return // skip fully empty
+
+        const cls = classifyPair(a, b)
+        rows.push({
+          ...item,
+          a,
+          b,
+          kind: cls.kind,
+          label: cls.label,
+          badge: cls.badge,
+          priority: cls.priority
+        })
+      })
+
+      rows.sort((x, y) => {
+        if (x.priority !== y.priority) return x.priority - y.priority
+        if (x.catTitle !== y.catTitle) return x.catTitle.localeCompare(y.catTitle)
+        return x.name.localeCompare(y.name)
+      })
+
+      return rows
+    }
+
+    function computeCmpStats(rows) {
+      const s = { match: 0, conflict: 0, discuss: 0, "one-sided": 0, "shared-no": 0, total: rows.length }
+      rows.forEach(r => {
+        if (s[r.kind] !== undefined) s[r.kind]++
+      })
+      return s
+    }
+
+    function openCompareMode() {
+      const modal = document.getElementById("compare-modal")
+      modal.classList.remove("hidden")
+      document.body.style.overflow = "hidden"
+
+      document.getElementById("compare-setup").classList.remove("hidden")
+      document.getElementById("compare-results").classList.add("hidden")
+      document.getElementById("compare-setup-error").classList.add("hidden")
+
+      // Prefill A with current sheet if it has ratings
+      const rated = countRated(state)
+      if (rated > 0) {
+        document.getElementById("cmp-link-a").value = location.origin + location.pathname + "#s=" + encodeState(state)
+        document.getElementById("cmp-status-a").textContent = `Current sheet loaded · ${rated} rated`
+        document.getElementById("cmp-status-a").className = "text-[11px] text-emerald-400/90"
+      } else {
+        document.getElementById("cmp-status-a").textContent = ""
+        document.getElementById("cmp-status-a").className = "text-[11px] text-[#6f5741]"
+      }
+      document.getElementById("cmp-status-b").textContent = ""
+      document.getElementById("cmp-status-b").className = "text-[11px] text-[#6f5741]"
+
+      if (!document.getElementById("cmp-label-a").value) {
+        document.getElementById("cmp-label-a").value = "Pup"
+      }
+      if (!document.getElementById("cmp-label-b").value) {
+        document.getElementById("cmp-label-b").value = "Handler"
+      }
+    }
+
+    function closeCompareMode() {
+      document.getElementById("compare-modal").classList.add("hidden")
+      document.body.style.overflow = ""
+    }
+
+    function backToCompareSetup() {
+      document.getElementById("compare-setup").classList.remove("hidden")
+      document.getElementById("compare-results").classList.add("hidden")
+    }
+
+    function useCurrentAsSheet(side) {
+      const encoded = encodeState(state)
+      const url = location.origin + location.pathname + "#s=" + encoded
+      const rated = countRated(state)
+      const ta = document.getElementById(side === "a" ? "cmp-link-a" : "cmp-link-b")
+      const st = document.getElementById(side === "a" ? "cmp-status-a" : "cmp-status-b")
+      ta.value = url
+      if (rated === 0) {
+        st.textContent = "Current sheet is empty (nothing rated yet)"
+        st.className = "text-[11px] text-amber-400/90"
+      } else {
+        st.textContent = `Current sheet · ${rated} rated`
+        st.className = "text-[11px] text-emerald-400/90"
+      }
+    }
+
+    function runCompare() {
+      const errEl = document.getElementById("compare-setup-error")
+      errEl.classList.add("hidden")
+
+      const rawA = document.getElementById("cmp-link-a").value
+      const rawB = document.getElementById("cmp-link-b").value
+
+      const parsedA = parseSheetFromInput(rawA)
+      const parsedB = parseSheetFromInput(rawB)
+
+      if (!parsedA && !String(rawA).trim()) {
+        errEl.textContent = "Sheet A is empty — paste a link or use your current sheet."
+        errEl.classList.remove("hidden")
+        return
+      }
+      if (!parsedB && !String(rawB).trim()) {
+        errEl.textContent = "Sheet B is empty — paste the other person's share link."
+        errEl.classList.remove("hidden")
+        return
+      }
+      if (!parsedA) {
+        errEl.textContent = "Could not parse Sheet A. Use a full TailCheck link or #s=… payload."
+        errEl.classList.remove("hidden")
+        return
+      }
+      if (!parsedB) {
+        errEl.textContent = "Could not parse Sheet B. Use a full TailCheck link or #s=… payload."
+        errEl.classList.remove("hidden")
+        return
+      }
+
+      cmpStateA = parsedA
+      cmpStateB = parsedB
+      cmpLabelA = (document.getElementById("cmp-label-a").value || "A").trim() || "A"
+      cmpLabelB = (document.getElementById("cmp-label-b").value || "B").trim() || "B"
+      cmpRows = buildCompareRows(cmpStateA, cmpStateB)
+      cmpStats = computeCmpStats(cmpRows)
+      cmpFilter = cmpStats.conflict > 0 ? "conflict" : "all"
+
+      document.getElementById("cmp-status-a").textContent = `OK · ${countRated(cmpStateA)} rated`
+      document.getElementById("cmp-status-a").className = "text-[11px] text-emerald-400/90"
+      document.getElementById("cmp-status-b").textContent = `OK · ${countRated(cmpStateB)} rated`
+      document.getElementById("cmp-status-b").className = "text-[11px] text-emerald-400/90"
+
+      document.getElementById("compare-setup").classList.add("hidden")
+      document.getElementById("compare-results").classList.remove("hidden")
+      renderCompareResults()
+    }
+
+    function setCmpFilter(id) {
+      cmpFilter = id
+      renderCompareResults()
+    }
+
+    function renderCompareResults() {
+      document.getElementById("cmp-name-a").textContent = cmpLabelA
+      document.getElementById("cmp-name-b").textContent = cmpLabelB
+
+      // Stats
+      const statsEl = document.getElementById("cmp-stats")
+      const s = cmpStats || { match: 0, conflict: 0, discuss: 0, "one-sided": 0, "shared-no": 0, total: 0 }
+      statsEl.innerHTML = `
+        <div class="cmp-stat"><div class="n text-emerald-400">${s.match}</div><div class="l">Matches</div></div>
+        <div class="cmp-stat"><div class="n text-red-400">${s.conflict}</div><div class="l">Conflicts</div></div>
+        <div class="cmp-stat"><div class="n text-amber-400">${s.discuss}</div><div class="l">Discuss</div></div>
+        <div class="cmp-stat"><div class="n text-blue-400">${s["one-sided"]}</div><div class="l">One-sided</div></div>
+        <div class="cmp-stat"><div class="n text-slate-400">${s["shared-no"]}</div><div class="l">Shared No</div></div>
+        <div class="cmp-stat"><div class="n text-[#c5a87b]">${s.total}</div><div class="l">Compared</div></div>
+      `
+
+      // Filters
+      const filtersEl = document.getElementById("cmp-filters")
+      filtersEl.innerHTML = CMP_FILTERS.map(f => {
+        const count = f.id === "all" ? s.total : (s[f.id] || 0)
+        const active = cmpFilter === f.id ? "active" : ""
+        return `<button type="button" class="cmp-filter-btn ${active}" onclick="setCmpFilter('${f.id}')">${escapeHtml(f.label)} (${count})</button>`
+      }).join("")
+
+      // List header + rows
+      const listEl = document.getElementById("cmp-list")
+      const filtered = cmpFilter === "all"
+        ? cmpRows
+        : cmpRows.filter(r => r.kind === cmpFilter)
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="px-5 py-10 text-center text-sm text-[#8a7055]">
+          ${cmpRows.length === 0
+            ? "No overlapping ratings — both sheets may be empty or cover different items."
+            : "Nothing in this filter."}
+        </div>`
+        return
+      }
+
+      const header = `
+        <div class="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-x-3 px-4 py-2 text-[10px] uppercase tracking-wider text-[#6f5741] border-b border-[#2a211b] sticky top-0 bg-[#1a1613] z-10">
+          <div>Item</div>
+          <div class="text-center min-w-[72px]">${escapeHtml(cmpLabelA)}</div>
+          <div class="text-center min-w-[72px]">${escapeHtml(cmpLabelB)}</div>
+          <div class="text-center min-w-[88px]">Status</div>
+        </div>
+      `
+
+      let lastCat = null
+      const body = filtered.map(r => {
+        let catHeader = ""
+        if (r.catTitle !== lastCat) {
+          lastCat = r.catTitle
+          catHeader = `<div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#a38b6b] bg-[#221d19] border-b border-[#2a211b]">${escapeHtml(r.catTitle)}</div>`
+        }
+        const fieldBit = r.field
+          ? `<span class="text-[#6f5741]"> · ${escapeHtml(r.field)}</span>`
+          : ""
+        return `${catHeader}
+          <div class="cmp-row">
+            <div class="cmp-name-cell min-w-0">
+              <div class="text-sm font-medium text-[#e8d9c0] truncate">${escapeHtml(r.name)}${fieldBit}</div>
+              <div class="sm:hidden text-[10px] text-[#6f5741] mt-0.5">${escapeHtml(r.catTitle)}</div>
+            </div>
+            <div class="text-center">${levelPillHtml(r.a)}</div>
+            <div class="text-center">${levelPillHtml(r.b)}</div>
+            <div class="cmp-badge-cell text-center sm:text-right">
+              <span class="cmp-badge ${r.badge}">${escapeHtml(r.label)}</span>
+            </div>
+          </div>`
+      }).join("")
+
+      listEl.innerHTML = header + body
+    }
+
+    function exportCompareAsText() {
+      if (!cmpRows.length) {
+        alert("Nothing to export — run a compare first.")
+        return
+      }
+      const lines = []
+      lines.push("🐾 TailCheck — Compatibility comparison")
+      lines.push(`${cmpLabelA} vs ${cmpLabelB}`)
+      lines.push("Generated: " + new Date().toLocaleString())
+      lines.push("")
+      lines.push(`Matches: ${cmpStats.match}  |  Conflicts: ${cmpStats.conflict}  |  Discuss: ${cmpStats.discuss}  |  One-sided: ${cmpStats["one-sided"]}  |  Shared No: ${cmpStats["shared-no"]}`)
+      lines.push("")
+
+      const groups = [
+        { kind: "conflict", title: "🔴 CONFLICTS (one No + positive — talk first)" },
+        { kind: "discuss", title: "🟡 DISCUSS" },
+        { kind: "one-sided", title: "🔵 ONE-SIDED (only one person rated)" },
+        { kind: "match", title: "🟢 MATCHES" },
+        { kind: "shared-no", title: "⬛ SHARED HARD LIMITS" }
+      ]
+
+      groups.forEach(g => {
+        const rows = cmpRows.filter(r => r.kind === g.kind)
+        if (!rows.length) return
+        lines.push(g.title)
+        rows.forEach(r => {
+          const field = r.field ? ` (${r.field})` : ""
+          lines.push(`  • [${r.catTitle}] ${r.name}${field}: ${cmpLabelA}=${levelLabel(r.a)} | ${cmpLabelB}=${levelLabel(r.b)}`)
+        })
+        lines.push("")
+      })
+
+      const text = lines.join("\n")
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Comparison summary copied to clipboard.")
+      }).catch(() => {
+        prompt("Copy the text below:", text)
+      })
+    }
+
+    // Initialize everything
+    function init() {
+      initTailwind()
+      
+      // Try hash first (shared link wins)
+      const loadedFromHash = loadFromHash()
+      
+      if (!loadedFromHash) {
+        loadFromLocal()
+      }
+      
+      renderAll()
+      updateFilledCount()
+      
+      // Auto save on any change
+      document.addEventListener("click", () => {
+        setTimeout(() => {
+          saveToLocal()
+          updateFilledCount()
+        }, 120)
+      })
+      
+      // Keyboard: quiz + compare
+      document.addEventListener("keydown", (e) => {
+        const quizModal = document.getElementById("quiz-modal")
+        const cmpModal = document.getElementById("compare-modal")
+        const quizOpen = quizModal && !quizModal.classList.contains("hidden")
+        const cmpOpen = cmpModal && !cmpModal.classList.contains("hidden")
+
+        if (e.key === "Escape") {
+          if (quizOpen) exitQuizMode()
+          else if (cmpOpen) closeCompareMode()
+          return
+        }
+
+        if (!quizOpen) return
+        if (e.key === "ArrowRight") quizNext()
+        else if (e.key === "ArrowLeft") quizPrev()
+      })
+      
+      // Nice touch: if we loaded from hash, show the share area
+      if (loadedFromHash && Object.keys(state).length > 0) {
+        const url = location.origin + location.pathname + location.hash
+        const area = document.getElementById("share-area")
+        const input = document.getElementById("share-url")
+        input.value = url
+        area.classList.remove("hidden")
+      }
+      
+      // Easter egg: paw click on title
+      const logo = document.querySelector(".heading-font")
+      if (logo) {
+        logo.addEventListener("click", () => {
+          logo.style.transition = "transform .2s"
+          logo.style.transform = "rotate(-12deg) scale(0.9)"
+          setTimeout(() => {
+            logo.style.transform = ""
+          }, 180)
+        })
+      }
+      
+      console.log("%c[TailCheck] Puppy play preference sheet ready 🐾", "color:#8a7055")
+    }
+
+    // Boot
+    window.onload = init
+    
+    // Expose helpers for console / debugging
+    window.TailCheck = {
+      reset: () => { state = {}; renderAll() },
+      getState: () => state,
+      compare: openCompareMode,
+      parseSheet: parseSheetFromInput
+    }
+    // Back-compat alias (old PupSheet console helpers)
+    window.PupSheet = window.TailCheck
+  </script>
+</body>
+</html>
